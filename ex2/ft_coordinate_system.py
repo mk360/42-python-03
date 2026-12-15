@@ -3,9 +3,9 @@ import math
 
 def get_coordinates() -> tuple[float, float, float]:
     input_len = 0
-    x_coordinate = 0
-    y_coordinate = 0
-    z_coordinate = 0
+    x_coordinate: float = 0
+    y_coordinate: float = 0
+    z_coordinate: float = 0
     while input_len != 3:
         input_message = "Enter new coordinates as floats in format 'x,y,z': "
         coordinates_input = input(input_message)

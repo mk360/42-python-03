@@ -118,8 +118,48 @@ def get_achievements(count: int) -> set[str]:
     return player_achievements
 
 
+def print_common_achievements(players: dict[str, set[str]]) -> None:
+    common_achievements = set[str](achievements_list)
+
+    for key in players:
+        common_achievements &= players[key]
+    print(f"Common achievements: {common_achievements}")
+    # print("achievement list:")
+    # for key in players:
+    #     print(players[key])
+    print("")
+
+
+def get_unique_achievements(players: dict[str, set[str]], player: str) -> None:
+    unique = players[player]
+    for key in players:
+        if key != player:
+            unique -= players[key]
+    print(f"Unique achievements for {player}: ", end="")
+    print(unique)
+    print("")
+
+
+def get_missing(players: dict[str, set[str]], player: str) -> None:
+    missing = achievements - players[player]
+    print(f"Missing achievements for {player}: ", end="")
+    print(missing)
+    print("")
+
+
 if __name__ == "__main__":
     alice = get_achievements(40)
-    bob = get_achievements(30)
-    samir = get_achievements(50)
-
+    bob = get_achievements(40)
+    samir = get_achievements(40)
+    players = {
+        "Alice": alice,
+        "Bob": bob,
+        "Samir": samir
+    }
+    print_common_achievements(players)
+    get_unique_achievements(players, "Alice")
+    get_unique_achievements(players, "Bob")
+    get_unique_achievements(players, "Samir")
+    get_missing(players, "Alice")
+    get_missing(players, "Bob")
+    get_missing(players, "Samir")
