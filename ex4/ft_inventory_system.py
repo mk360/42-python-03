@@ -19,7 +19,7 @@ def parse_inventory() -> int:
     while i < len(sys.argv):
         arg = sys.argv[i]
         try:
-            item, nb = parse_item(arg)
+            item, nb = 
             if inventory_set & set(item):
                 print(f"Redundant item {item}, discarding")
             else:
