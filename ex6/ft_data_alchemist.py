@@ -7,7 +7,7 @@ if __name__ == "__main__":
     print(f"Initial list: {players_list}")
     capitalized = [x.capitalize() for x in players_list]
     print(f"All players capitalized: {capitalized}")
-    players = [x for x in players_list if x.capitalize() == x]
+    players = [ply for ply in players_list if ply.capitalize() == ply]
     print(f"Valid players: {players}")
     scores = dict[str, int]()
     score_sum = 0
