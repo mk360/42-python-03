@@ -103,30 +103,33 @@ achievements = {
     "The End?",
 }
 
-achievements_list = list(achievements)
+
+def random_achievement() -> str:
+    target = random.randrange(0, len(achievements))
+    current = 0
+    for ach in achievements:
+        if current == target:
+            return ach
+        current += 1
+    return ""
 
 
 def get_achievements(count: int) -> set[str]:
     player_achievements = set[str]()
     current = 0
     while current < count:
-        rand = random.randrange(0, len(achievements))
-        ach = achievements_list[rand]
-        if len(player_achievements & set(ach)) == 0:
-            player_achievements.add(ach)
+        ach = random_achievement()
+        if ach not in player_achievements:
+            player_achievements = player_achievements.union({ach})
             current += 1
     return player_achievements
 
 
 def print_common_achievements(players: dict[str, set[str]]) -> None:
-    common_achievements = set[str](achievements_list)
-
+    common_achievements = achievements
     for key in players:
-        common_achievements &= players[key]
+        common_achievements = common_achievements.intersection(players[key])
     print(f"Common achievements: {common_achievements}")
-    # print("achievement list:")
-    # for key in players:
-    #     print(players[key])
     print("")
 
 
@@ -134,7 +137,7 @@ def get_unique_achievements(players: dict[str, set[str]], player: str) -> None:
     unique = players[player]
     for key in players:
         if key != player:
-            unique -= players[key]
+            unique = unique.difference(players[key])
     print(f"Unique achievements for {player}: ", end="")
     print(unique)
     print("")

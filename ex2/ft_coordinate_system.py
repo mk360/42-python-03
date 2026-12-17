@@ -10,9 +10,10 @@ def get_coordinates() -> tuple[float, float, float]:
         input_message = "Enter new coordinates as floats in format 'x,y,z': "
         coordinates_input = input(input_message)
         split_coords = coordinates_input.split(",")
-        input_len = len(split_coords)
+        input_len = coordinates_input.count(",") + 1
         if input_len != 3:
             print("Invalid syntax")
+            continue
         try:
             x_coordinate = float(split_coords[0])
         except ValueError as e:

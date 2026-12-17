@@ -1,12 +1,12 @@
 import sys
 
-inventory: dict[str, int] = dict()
+inventory: dict[str, int] = {}
 
 
 def parse_item(item: str) -> tuple[str, int]:
     item_name = item[:item.index(":")]
     item_count = item[item.index(":") + 1:]
-    if int(item_count) == 0 or item_name == "":
+    if int(item_count) <= 0 or item_name == "":
         raise NameError
     else:
         return (item_name, int(item_count))
@@ -14,16 +14,14 @@ def parse_item(item: str) -> tuple[str, int]:
 
 def parse_inventory() -> int:
     total_items = 0
-    inventory_set = set[str]()
     i = 1
     while i < len(sys.argv):
         arg = sys.argv[i]
         try:
-            item, nb = 
-            if inventory_set & set(item):
+            item, nb = parse_item(arg)
+            if item in inventory:
                 print(f"Redundant item {item}, discarding")
             else:
-                inventory_set = inventory_set | set(item)
                 inventory[item] = nb
                 total_items += nb
         except ValueError as e:
@@ -45,7 +43,7 @@ if __name__ == "__main__":
         min_item = list(inventory)[0]
         min_count = inventory[min_item]
         for item in inventory:
-            percentage = inventory[item] / total_items * 100
+            percentage = round(inventory[item] / total_items * 100, 1)
             print(f"Item {item} represents {percentage}%")
             if inventory[item] > max_count:
                 max_item = item

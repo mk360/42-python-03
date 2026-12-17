@@ -6,7 +6,7 @@ if __name__ == "__main__":
     while index < len(sys.argv):
         try:
             new_score = int(sys.argv[index])
-            scores.append(new_score)
+            scores += [new_score]
         except ValueError:
             print(f"Invalid parameter: '{sys.argv[index]}'")
         index += 1
